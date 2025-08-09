@@ -10,7 +10,7 @@ body{
 
 main{
   width: 550px;
-  height: 550px;
+  height: fit-content;
   margin: 0 auto;
   background-color: #0E7070;
 }

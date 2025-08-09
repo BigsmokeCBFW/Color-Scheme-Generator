@@ -16,7 +16,7 @@ document.addEventListener('submit', e => {
     .then(res => res.json())
       .then(data => {
         const paletteArray = []
-        data.forEach(element => {
+        data.colors.forEach(element => {
           paletteArray.push(element.hex.value)
         })
         renderPalette(paletteArray)
@@ -31,8 +31,8 @@ document.addEventListener("click", (e) => {
 })
 
 
-function renderPalette(Array){
 
+function renderPalette(Array){
   paletteEl.innerHTML = Array.slice(1).map((color) =>{ 
     return`
     <div style="background-color: ${color};" class=
@@ -42,5 +42,4 @@ function renderPalette(Array){
 
 function copyToClipboard(text){
   navigator.clipboard.writeText(text)
-  console.log(`copied ${text}!`)
 }
